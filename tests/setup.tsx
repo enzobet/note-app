@@ -3,6 +3,13 @@ import { MantineProvider } from '@mantine/core'
 import { createElement } from 'react'
 import { vi } from 'vitest'
 
+// Polyfill ResizeObserver for Mantine ScrollArea
+globalThis.ResizeObserver = class ResizeObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
 // Mock window.matchMedia for Mantine
 Object.defineProperty(window, 'matchMedia', {
   writable: true,

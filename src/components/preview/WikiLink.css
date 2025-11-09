@@ -1,0 +1,21 @@
+.wiki-link {
+  color: var(--mantine-color-blue-6);
+  text-decoration: none;
+  border-bottom: 1px solid var(--mantine-color-blue-3);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.wiki-link:hover {
+  border-bottom-color: var(--mantine-color-blue-6);
+}
+
+.wiki-link-broken {
+  color: var(--mantine-color-red-6);
+  border-bottom-color: var(--mantine-color-red-3);
+  border-bottom-style: dashed;
+}
+
+.wiki-link-broken:hover {
+  border-bottom-color: var(--mantine-color-red-6);
+}

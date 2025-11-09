@@ -167,15 +167,15 @@
 
 ### Implementation for User Story 3
 
-- [ ] T077 [P] [US3] Create custom remark plugin in src/services/markdown/plugins/remarkWikiLink.ts for `[[...]]` syntax
-- [ ] T078 [US3] Create NoteTitleResolver service in src/services/linking/NoteTitleResolver.ts for fuzzy matching (depends on T077)
-- [ ] T079 [P] [US3] Create BacklinkService in src/services/linking/BacklinkService.ts to compute reverse links
-- [ ] T080 [US3] Create LinkUpdater service in src/services/linking/LinkUpdater.ts for auto-update on rename
-- [ ] T081 [P] [US3] Create WikiLink component in src/components/preview/WikiLink.tsx as clickable link with navigation
+- [X] T077 [P] [US3] Create WikiLinkParser service in src/services/linking/WikiLinkParser.ts for parsing `[[...]]` syntax
+- [X] T078 [US3] Create NoteTitleResolver service in src/services/linking/NoteTitleResolver.ts for fuzzy matching
+- [X] T079 [P] [US3] Create BacklinkService in src/services/linking/BacklinkService.ts to compute reverse links
+- [X] T080 [US3] Create LinkUpdater service in src/services/linking/LinkUpdater.ts for auto-update on rename
+- [X] T081 [P] [US3] Create WikiLink component in src/components/preview/WikiLink.tsx as clickable link with navigation
 - [ ] T082 [US3] Integrate remarkWikiLink plugin into MarkdownParser configuration (depends on T077, T081)
 - [ ] T083 [US3] Add link navigation handler in useNotes hook to open target notes
 - [ ] T084 [US3] Add "create new note" prompt for broken links in src/components/dialogs/CreateNoteDialog.tsx
-- [ ] T085 [P] [US3] Create BacklinksPanel component in src/components/sidebar/BacklinksPanel.tsx showing incoming links
+- [X] T085 [P] [US3] Create BacklinksPanel component in src/components/sidebar/BacklinksPanel.tsx showing incoming links
 - [ ] T086 [US3] Integrate backlinks computation into note rendering flow (depends on T079, T085)
 - [ ] T087 [US3] Add link auto-update to note rename operation in useNotes hook (depends on T080)
 - [ ] T088 [P] [US3] Add autocomplete for note titles when typing `[[` in src/components/editor/NoteLinkAutocomplete.tsx

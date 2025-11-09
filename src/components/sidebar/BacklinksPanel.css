@@ -1,0 +1,48 @@
+.backlinks-panel {
+  padding: var(--mantine-spacing-md);
+  border-top: 1px solid var(--mantine-color-gray-3);
+}
+
+.backlinks-header {
+  cursor: pointer;
+  user-select: none;
+  padding: var(--mantine-spacing-xs);
+  border-radius: var(--mantine-radius-sm);
+}
+
+.backlinks-header:hover {
+  background-color: var(--mantine-color-gray-0);
+}
+
+.backlinks-empty {
+  padding: var(--mantine-spacing-md);
+  text-align: center;
+}
+
+.backlinks-list {
+  margin-top: var(--mantine-spacing-sm);
+}
+
+.backlink-item {
+  padding: var(--mantine-spacing-sm);
+  border-radius: var(--mantine-radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.backlink-item:hover {
+  background-color: var(--mantine-color-gray-0);
+}
+
+.backlink-item:focus {
+  outline: 2px solid var(--mantine-color-blue-6);
+  outline-offset: -2px;
+}
+
+.backlink-title {
+  font-weight: 500;
+}
+
+.backlink-time {
+  margin-top: 2px;
+}
