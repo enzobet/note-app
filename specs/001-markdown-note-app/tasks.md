@@ -131,8 +131,8 @@
 - [X] T054 [P] [US2] Create file serialization utilities in src/utils/fileUtils.ts for frontmatter parsing
 - [X] T055 [US2] Implement LocalStorageAdapter in src/services/storage/LocalStorageAdapter.ts using File System Access API (depends on T021, T053, T054)
 - [X] T056 [US2] Implement file watcher in LocalStorageAdapter for external changes detection
-- [ ] T057 [P] [US2] Implement GitStorageAdapter in src/services/storage/GitStorageAdapter.ts using isomorphic-git (depends on T021, T053, T054)
-- [ ] T058 [US2] Add auto-commit logic in GitStorageAdapter with configurable commit messages (depends on T057)
+- [X] T057 [P] [US2] Implement GitStorageAdapter in src/services/storage/GitStorageAdapter.ts using isomorphic-git (depends on T021, T053, T054)
+- [X] T058 [US2] Add auto-commit logic in GitStorageAdapter with configurable commit messages (depends on T057)
 - [ ] T059 [P] [US2] Implement GoogleDriveStorageAdapter in src/services/storage/GoogleDriveStorageAdapter.ts using Google Drive API (depends on T021, T053, T054)
 - [ ] T060 [US2] Implement OAuth2 authentication flow in src/services/auth/GoogleAuth.ts for Drive adapter (depends on T059)
 - [ ] T061 [US2] Add token refresh logic in GoogleDriveStorageAdapter for expired tokens (depends on T059, T060)
