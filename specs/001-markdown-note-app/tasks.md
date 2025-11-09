@@ -157,13 +157,13 @@
 
 ### Tests for User Story 3 (TDD - Write First) ⚠️
 
-- [ ] T070 [P] [US3] Unit test for wiki link parsing in tests/unit/services/linking/WikiLinkParser.test.ts
-- [ ] T071 [P] [US3] Unit test for note title resolution in tests/unit/services/linking/NoteTitleResolver.test.ts
-- [ ] T072 [P] [US3] Unit test for backlinks computation in tests/unit/services/linking/BacklinkService.test.ts
-- [ ] T073 [P] [US3] Unit test for link auto-update on rename in tests/unit/services/linking/LinkUpdater.test.ts
-- [ ] T074 [P] [US3] Component test for WikiLink in tests/unit/components/preview/WikiLink.test.tsx
-- [ ] T075 [P] [US3] Component test for BacklinksPanel in tests/unit/components/sidebar/BacklinksPanel.test.tsx
-- [ ] T076 [US3] Integration test for link navigation in tests/integration/note-linking.test.ts
+- [X] T070 [P] [US3] Unit test for wiki link parsing in tests/unit/services/linking/WikiLinkParser.test.ts
+- [X] T071 [P] [US3] Unit test for note title resolution in tests/unit/services/linking/NoteTitleResolver.test.ts
+- [X] T072 [P] [US3] Unit test for backlinks computation in tests/unit/services/linking/BacklinkService.test.ts
+- [X] T073 [P] [US3] Unit test for link auto-update on rename in tests/unit/services/linking/LinkUpdater.test.ts
+- [X] T074 [P] [US3] Component test for WikiLink in tests/unit/components/preview/WikiLink.test.tsx
+- [X] T075 [P] [US3] Component test for BacklinksPanel in tests/unit/components/sidebar/BacklinksPanel.test.tsx
+- [X] T076 [US3] Integration test for link navigation in tests/integration/note-linking.test.tsx
 
 ### Implementation for User Story 3
 
