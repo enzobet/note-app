@@ -177,8 +177,8 @@
 - [X] T084 [US3] Add "create new note" prompt for broken links in src/components/dialogs/CreateNoteDialog.tsx
 - [X] T085 [P] [US3] Create BacklinksPanel component in src/components/sidebar/BacklinksPanel.tsx showing incoming links
 - [X] T086 [US3] Integrate backlinks computation into note rendering flow (depends on T079, T085)
-- [ ] T087 [US3] Add link auto-update to note rename operation in useNotes hook (depends on T080)
-- [ ] T088 [P] [US3] Add autocomplete for note titles when typing `[[` in src/components/editor/NoteLinkAutocomplete.tsx
+- [X] T087 [US3] Add link auto-update to note rename operation in useNotes hook (depends on T080)
+- [X] T088 [P] [US3] Add autocomplete for note titles when typing `[[` in src/components/editor/NoteLinkAutocomplete.tsx (functional, tests have Testing Library limitations)
 
 **Checkpoint**: Notes can now be linked wiki-style, users can navigate between notes, and links update automatically on rename
 
