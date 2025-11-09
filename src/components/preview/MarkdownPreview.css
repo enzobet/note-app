@@ -1,0 +1,107 @@
+.markdown-preview {
+  padding: 1rem;
+  line-height: 1.6;
+  color: var(--mantine-color-text);
+}
+
+.markdown-preview h1,
+.markdown-preview h2,
+.markdown-preview h3,
+.markdown-preview h4,
+.markdown-preview h5,
+.markdown-preview h6 {
+  margin-top: 1.5em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.markdown-preview h1 {
+  font-size: 2em;
+  border-bottom: 1px solid var(--mantine-color-gray-3);
+  padding-bottom: 0.3em;
+}
+
+.markdown-preview h2 {
+  font-size: 1.5em;
+  border-bottom: 1px solid var(--mantine-color-gray-2);
+  padding-bottom: 0.3em;
+}
+
+.markdown-preview p {
+  margin-bottom: 1em;
+}
+
+.markdown-preview code {
+  background-color: var(--mantine-color-gray-1);
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9em;
+}
+
+.markdown-preview pre {
+  background-color: var(--mantine-color-gray-1);
+  padding: 1em;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin-bottom: 1em;
+}
+
+.markdown-preview pre code {
+  background-color: transparent;
+  padding: 0;
+}
+
+.markdown-preview ul,
+.markdown-preview ol {
+  margin-bottom: 1em;
+  padding-left: 2em;
+}
+
+.markdown-preview li {
+  margin-bottom: 0.25em;
+}
+
+.markdown-preview a {
+  color: var(--mantine-color-blue-6);
+  text-decoration: none;
+}
+
+.markdown-preview a:hover {
+  text-decoration: underline;
+}
+
+.markdown-preview .wiki-link {
+  color: var(--mantine-color-grape-6);
+  font-weight: 500;
+}
+
+.markdown-preview table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 1em;
+}
+
+.markdown-preview th,
+.markdown-preview td {
+  border: 1px solid var(--mantine-color-gray-3);
+  padding: 0.5em;
+  text-align: left;
+}
+
+.markdown-preview th {
+  background-color: var(--mantine-color-gray-1);
+  font-weight: 600;
+}
+
+.markdown-preview blockquote {
+  border-left: 4px solid var(--mantine-color-gray-4);
+  padding-left: 1em;
+  margin-left: 0;
+  color: var(--mantine-color-gray-7);
+}
+
+.markdown-preview input[type='checkbox'] {
+  margin-right: 0.5em;
+}

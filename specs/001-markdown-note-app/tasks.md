@@ -30,20 +30,20 @@
 
 **Purpose**: Initialize the Vite + TypeScript + Mantine project structure
 
-- [ ] T001 Initialize Vite project with TypeScript and React template in repository root
-- [ ] T002 Install core dependencies: @mantine/core, @mantine/hooks, react, react-dom
-- [ ] T003 [P] Install development dependencies: vitest, @testing-library/react, @testing-library/jest-dom, @testing-library/user-event
-- [ ] T004 [P] Install markdown dependencies: remark, react-markdown, remark-gfm, rehype-sanitize
-- [ ] T005 [P] Configure TypeScript with strict mode in tsconfig.json
-- [ ] T006 [P] Configure Vitest in vitest.config.ts with test environment and coverage settings
-- [ ] T007 [P] Configure ESLint in .eslintrc.json with TypeScript and React rules
-- [ ] T008 [P] Configure Prettier in .prettierrc for code formatting
-- [ ] T009 [P] Set up path aliases in vite.config.ts (@/ mapping to src/)
-- [ ] T010 Create project structure: src/components/, src/services/, src/models/, src/hooks/, src/utils/, src/styles/
-- [ ] T011 [P] Create tests/ structure: tests/unit/, tests/integration/, tests/e2e/
-- [ ] T012 [P] Create public/ directory for static assets
-- [ ] T013 [P] Set up Mantine theme provider in src/App.tsx with light/dark theme support
-- [ ] T014 [P] Create basic HTML template in index.html with meta tags and title
+- [X] T001 Initialize Vite project with TypeScript and React template in repository root
+- [X] T002 Install core dependencies: @mantine/core, @mantine/hooks, react, react-dom
+- [X] T003 [P] Install development dependencies: vitest, @testing-library/react, @testing-library/jest-dom, @testing-library/user-event
+- [X] T004 [P] Install markdown dependencies: remark, react-markdown, remark-gfm, rehype-sanitize
+- [X] T005 [P] Configure TypeScript with strict mode in tsconfig.json
+- [X] T006 [P] Configure Vitest in vitest.config.ts with test environment and coverage settings
+- [X] T007 [P] Configure ESLint in .eslintrc.json with TypeScript and React rules
+- [X] T008 [P] Configure Prettier in .prettierrc for code formatting
+- [X] T009 [P] Set up path aliases in vite.config.ts (@/ mapping to src/)
+- [X] T010 Create project structure: src/components/, src/services/, src/models/, src/hooks/, src/utils/, src/styles/
+- [X] T011 [P] Create tests/ structure: tests/unit/, tests/integration/, tests/e2e/
+- [X] T012 [P] Create public/ directory for static assets
+- [X] T013 [P] Set up Mantine theme provider in src/App.tsx with light/dark theme support
+- [X] T014 [P] Create basic HTML template in index.html with meta tags and title
 
 ---
 
@@ -53,18 +53,18 @@
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T015 Create TypeScript interfaces in src/models/Note.ts for Note entity with all fields
-- [ ] T016 [P] Create TypeScript interfaces in src/models/Attachment.ts for Attachment entity
-- [ ] T017 [P] Create TypeScript interfaces in src/models/NoteLink.ts for NoteLink entity
-- [ ] T018 [P] Create TypeScript interfaces in src/models/Settings.ts for UserSettings entity
-- [ ] T019 [P] Create TypeScript enums in src/models/StorageBackend.ts for StorageType and backend configs
-- [ ] T020 [P] Export all models from src/models/index.ts barrel file
-- [ ] T021 Create StorageAdapter interface in src/services/storage/StorageAdapter.ts based on contracts/storage-adapters.md
-- [ ] T022 [P] Create custom error classes in src/services/storage/StorageErrors.ts (StorageError, NoteNotFoundError, FileTooLargeError, etc.)
-- [ ] T023 [P] Create React context in src/hooks/useSettings.tsx for global settings management
-- [ ] T024 [P] Create React context in src/hooks/useNotes.tsx for notes state management
-- [ ] T025 [P] Create logger utility in src/utils/logger.ts with debug/info/warn/error methods
-- [ ] T026 [P] Create validation utilities in src/utils/validation.ts for note titles, file sizes, paths
+- [X] T015 Create TypeScript interfaces in src/models/Note.ts for Note entity with all fields
+- [X] T016 [P] Create TypeScript interfaces in src/models/Attachment.ts for Attachment entity
+- [X] T017 [P] Create TypeScript interfaces in src/models/NoteLink.ts for NoteLink entity
+- [X] T018 [P] Create TypeScript interfaces in src/models/Settings.ts for UserSettings entity
+- [X] T019 [P] Create TypeScript enums in src/models/StorageBackend.ts for StorageType and backend configs
+- [X] T020 [P] Export all models from src/models/index.ts barrel file
+- [X] T021 Create StorageAdapter interface in src/services/storage/StorageAdapter.ts based on contracts/storage-adapters.md
+- [X] T022 [P] Create custom error classes in src/services/storage/StorageErrors.ts (StorageError, NoteNotFoundError, FileTooLargeError, etc.)
+- [X] T023 [P] Create React context in src/hooks/useSettings.tsx for global settings management
+- [X] T024 [P] Create React context in src/hooks/useNotes.tsx for notes state management
+- [X] T025 [P] Create logger utility in src/utils/logger.ts with debug/info/warn/error methods
+- [X] T026 [P] Create validation utilities in src/utils/validation.ts for note titles, file sizes, paths
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -80,14 +80,14 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T027 [P] [US1] Unit test for Note model validation in tests/unit/models/Note.test.ts
-- [ ] T028 [P] [US1] Unit test for markdown parsing service in tests/unit/services/markdown/MarkdownParser.test.ts
-- [ ] T029 [P] [US1] Unit test for autosave debouncing in tests/unit/hooks/useAutosave.test.ts
-- [ ] T030 [P] [US1] Component test for MarkdownEditor in tests/unit/components/editor/MarkdownEditor.test.tsx
-- [ ] T031 [P] [US1] Component test for MarkdownPreview in tests/unit/components/preview/MarkdownPreview.test.tsx
-- [ ] T032 [P] [US1] Component test for EditableBlock inline editing in tests/unit/components/editor/EditableBlock.test.tsx
-- [ ] T033 [US1] Integration test for create note flow in tests/integration/note-creation.test.ts
-- [ ] T034 [US1] Integration test for autosave persistence in tests/integration/autosave.test.ts
+- [X] T027 [P] [US1] Unit test for Note model validation in tests/unit/models/Note.test.ts
+- [X] T028 [P] [US1] Unit test for markdown parsing service in tests/unit/services/markdown/MarkdownParser.test.ts
+- [X] T029 [P] [US1] Unit test for autosave debouncing in tests/unit/hooks/useAutosave.test.ts
+- [X] T030 [P] [US1] Component test for MarkdownEditor in tests/unit/components/editor/MarkdownEditor.test.tsx
+- [X] T031 [P] [US1] Component test for MarkdownPreview in tests/unit/components/preview/MarkdownPreview.test.tsx
+- [X] T032 [P] [US1] Component test for EditableBlock inline editing in tests/unit/components/editor/EditableBlock.test.tsx
+- [X] T033 [US1] Integration test for create note flow in tests/integration/note-creation.test.tsx
+- [X] T034 [US1] Integration test for autosave persistence in tests/integration/autosave.test.tsx
 
 ### Implementation for User Story 1
 
