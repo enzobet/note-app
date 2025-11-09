@@ -211,7 +211,6 @@ export function FileUpload({
         ref={fileInputRef}
         type="file"
         multiple={multiple}
-        accept={accept?.join(',')}
         onChange={handleFileInputChange}
         style={{ display: 'none' }}
         aria-label="Upload file"
