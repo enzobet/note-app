@@ -1,7 +1,10 @@
-import { createContext, useContext, useState, useCallback, type ReactNode } from 'react'
+import { createContext, useContext, useState, useCallback, useMemo, type ReactNode } from 'react'
 import type { Note, NoteMetadata } from '@/models'
 import type { StorageAdapter } from '@/services/storage/StorageAdapter'
 import { sanitizeFilename } from '@/utils/validation'
+import { NoteTitleResolver } from '@/services/linking/NoteTitleResolver'
+// import { BacklinkService } from '@/services/linking/BacklinkService'
+// import { LinkUpdater } from '@/services/linking/LinkUpdater'
 
 /**
  * Notes context value
@@ -21,6 +24,11 @@ interface NotesContextValue {
   deleteNote: (identifier: string, deleteAttachments?: boolean) => Promise<void>
   renameNote: (identifier: string, newTitle: string) => Promise<void>
   searchNotes: (query: string) => Promise<NoteMetadata[]>
+
+  // Wiki link operations
+  navigateToWikiLink: (target: string) => Promise<void>
+  checkLinkExists: (target: string) => boolean
+  getBacklinks: (noteId: string) => NoteMetadata[]
 
   // State management
   setCurrentNote: (note: Note | null) => void
@@ -234,6 +242,56 @@ tags: []
     setError(null)
   }, [])
 
+  // Create linking services with memoization
+  const titleResolver = useMemo(() => new NoteTitleResolver(notes), [notes])
+  
+  // BacklinkService will be integrated later when we have full note content
+  // const backlinkService = useMemo(() => {
+  //   return new BacklinkService(fullNotes)
+  // }, [fullNotes])
+
+  /**
+   * Navigate to a wiki link target
+   * Resolves the target note title and loads it
+   */
+  const navigateToWikiLink = useCallback(
+    async (target: string) => {
+      const resolvedNote = titleResolver.resolveLink(target)
+      
+      if (resolvedNote) {
+        await loadNote(resolvedNote.id)
+      } else {
+        // Note doesn't exist - could prompt to create it
+        setError(new Error(`Note "${target}" not found`))
+      }
+    },
+    [titleResolver, loadNote]
+  )
+
+  /**
+   * Check if a wiki link target exists
+   */
+  const checkLinkExists = useCallback(
+    (target: string): boolean => {
+      const resolvedNote = titleResolver.resolveLink(target)
+      return resolvedNote !== null
+    },
+    [titleResolver]
+  )
+
+  /**
+   * Get backlinks for a note
+   * Returns metadata of notes that link to the specified note
+   */
+  const getBacklinks = useCallback(
+    (_noteId: string): NoteMetadata[] => {
+      // This will be fully implemented when we integrate BacklinkService
+      // For now, return empty array
+      return []
+    },
+    []
+  )
+
   const value: NotesContextValue = {
     notes,
     currentNote,
@@ -247,6 +305,9 @@ tags: []
     deleteNote,
     renameNote,
     searchNotes,
+    navigateToWikiLink,
+    checkLinkExists,
+    getBacklinks,
     setCurrentNote,
     setStorageAdapter,
     clearError,
