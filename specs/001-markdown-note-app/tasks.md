@@ -133,10 +133,10 @@
 - [X] T056 [US2] Implement file watcher in LocalStorageAdapter for external changes detection
 - [X] T057 [P] [US2] Implement GitStorageAdapter in src/services/storage/GitStorageAdapter.ts using isomorphic-git (depends on T021, T053, T054)
 - [X] T058 [US2] Add auto-commit logic in GitStorageAdapter with configurable commit messages (depends on T057)
-- [ ] T059 [P] [US2] Implement GoogleDriveStorageAdapter in src/services/storage/GoogleDriveStorageAdapter.ts using Google Drive API (depends on T021, T053, T054)
-- [ ] T060 [US2] Implement OAuth2 authentication flow in src/services/auth/GoogleAuth.ts for Drive adapter (depends on T059)
-- [ ] T061 [US2] Add token refresh logic in GoogleDriveStorageAdapter for expired tokens (depends on T059, T060)
-- [ ] T062 [US2] Implement offline queue in GoogleDriveStorageAdapter for pending changes (depends on T059)
+- [X] T059 [P] [US2] Implement GoogleDriveStorageAdapter in src/services/storage/GoogleDriveStorageAdapter.ts using Google Drive API (depends on T021, T053, T054)
+- [X] T060 [US2] Implement OAuth2 authentication flow in src/services/auth/GoogleAuth.ts for Drive adapter (depends on T059)
+- [X] T061 [US2] Add token refresh logic in GoogleDriveStorageAdapter for expired tokens (depends on T059, T060)
+- [X] T062 [US2] Implement offline queue in GoogleDriveStorageAdapter for pending changes (depends on T059)
 - [ ] T063 [P] [US2] Create StorageSettings component in src/components/settings/StorageSettings.tsx with backend selector
 - [ ] T064 [US2] Add LocalStorageConfig form in src/components/settings/LocalStorageConfig.tsx with directory picker (depends on T063)
 - [ ] T065 [US2] Add GitStorageConfig form in src/components/settings/GitStorageConfig.tsx with repo path and options (depends on T063)
