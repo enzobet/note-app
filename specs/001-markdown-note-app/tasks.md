@@ -91,18 +91,18 @@
 
 ### Implementation for User Story 1
 
-- [ ] T035 [P] [US1] Create MarkdownParser service in src/services/markdown/MarkdownParser.ts using remark
-- [ ] T036 [P] [US1] Configure remark plugins (remark-gfm, rehype-sanitize) in src/services/markdown/remarkConfig.ts
-- [ ] T037 [US1] Create useAutosave hook in src/hooks/useAutosave.ts with 2-second debounce
-- [ ] T038 [US1] Create MarkdownPreview component in src/components/preview/MarkdownPreview.tsx using react-markdown
-- [ ] T039 [US1] Create EditableBlock component in src/components/editor/EditableBlock.tsx for inline editing (depends on T038)
-- [ ] T040 [US1] Create MarkdownEditor component in src/components/editor/MarkdownEditor.tsx integrating preview and editable blocks (depends on T038, T039)
-- [ ] T041 [US1] Create NoteEditor container in src/components/editor/NoteEditor.tsx with title input and content editor (depends on T040)
-- [ ] T042 [US1] Add "New Note" action button in src/components/sidebar/NoteActions.tsx
-- [ ] T043 [US1] Implement note creation logic in useNotes hook (generate UUID, timestamps, frontmatter)
-- [ ] T044 [US1] Wire up autosave to storage adapter write operations (depends on T037, T043)
-- [ ] T045 [US1] Add visual indicators for save status (saving, saved, unsaved) in src/components/editor/SaveIndicator.tsx
-- [ ] T046 [US1] Add keyboard shortcut Ctrl+S / Cmd+S for manual save in src/hooks/useKeyboardShortcuts.ts
+- [X] T035 [P] [US1] Create MarkdownParser service in src/services/markdown/MarkdownParser.ts using remark
+- [X] T036 [P] [US1] Configure remark plugins (remark-gfm, rehype-sanitize) in src/services/markdown/remarkConfig.ts
+- [X] T037 [US1] Create useAutosave hook in src/hooks/useAutosave.ts with 2-second debounce
+- [X] T038 [US1] Create MarkdownPreview component in src/components/preview/MarkdownPreview.tsx using react-markdown
+- [X] T039 [US1] Create EditableBlock component in src/components/editor/EditableBlock.tsx for inline editing (depends on T038)
+- [X] T040 [US1] Create MarkdownEditor component in src/components/editor/MarkdownEditor.tsx integrating preview and editable blocks (depends on T038, T039)
+- [X] T041 [US1] Create NoteEditor container in src/components/editor/NoteEditor.tsx with title input and content editor (depends on T040)
+- [X] T042 [US1] Add "New Note" action button in src/components/sidebar/NoteActions.tsx
+- [X] T043 [US1] Implement note creation logic in useNotes hook (generate UUID, timestamps, frontmatter)
+- [X] T044 [US1] Wire up autosave to storage adapter write operations (depends on T037, T043)
+- [X] T045 [US1] Add visual indicators for save status (saving, saved, unsaved) in src/components/editor/SaveIndicator.tsx
+- [X] T046 [US1] Add keyboard shortcut Ctrl+S / Cmd+S for manual save in src/hooks/useKeyboardShortcuts.ts
 
 **Checkpoint**: At this point, User Story 1 should be fully functional and testable independently - users can create, edit, and save markdown notes with live preview
 

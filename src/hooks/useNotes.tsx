@@ -1,6 +1,7 @@
 import { createContext, useContext, useState, useCallback, type ReactNode } from 'react'
 import type { Note, NoteMetadata } from '@/models'
-import type { StorageAdapter, SearchResult } from '@/services/storage/StorageAdapter'
+import type { StorageAdapter } from '@/services/storage/StorageAdapter'
+import { sanitizeFilename } from '@/utils/validation'
 
 /**
  * Notes context value
@@ -95,13 +96,28 @@ export function NotesProvider({ children }: { children: ReactNode }) {
       setError(null)
 
       try {
+        const now = new Date()
+        const noteId = crypto.randomUUID()
+        const filePath = `${sanitizeFilename(title)}.md`
+        
+        // Generate frontmatter
+        const frontmatter = `---
+id: ${noteId}
+title: ${title}
+created: ${now.toISOString()}
+updated: ${now.toISOString()}
+tags: []
+---
+
+`
+        
         const newNote: Note = {
-          id: crypto.randomUUID(),
+          id: noteId,
           title,
-          content,
-          createdAt: new Date(),
-          updatedAt: new Date(),
-          filePath: `${sanitizeFilename(title)}.md`,
+          content: frontmatter + content,
+          createdAt: now,
+          updatedAt: now,
+          filePath,
           tags: [],
           attachments: [],
           links: [],
@@ -249,16 +265,4 @@ export function useNotes(): NotesContextValue {
     throw new Error('useNotes must be used within a NotesProvider')
   }
   return context
-}
-
-/**
- * Sanitize filename by removing invalid characters
- */
-function sanitizeFilename(filename: string): string {
-  return filename
-    .replace(/[<>:"/\\|?*]/g, '-') // Replace invalid chars with dash
-    .replace(/\s+/g, '-') // Replace spaces with dash
-    .replace(/-+/g, '-') // Collapse multiple dashes
-    .replace(/^-|-$/g, '') // Remove leading/trailing dashes
-    .toLowerCase()
 }
