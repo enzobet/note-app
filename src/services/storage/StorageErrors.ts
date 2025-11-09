@@ -120,6 +120,25 @@ export class NoteNameConflictError extends StorageError {
 }
 
 /**
+ * Error thrown when file type is not allowed for upload
+ */
+export class InvalidFileTypeError extends StorageError {
+  constructor(
+    fileName: string,
+    fileType: string,
+    details?: unknown
+  ) {
+    super(
+      `File "${fileName}" has invalid type "${fileType}". Only images, documents, and archives are allowed.`,
+      'INVALID_FILE_TYPE',
+      details
+    )
+    this.name = 'InvalidFileTypeError'
+    Object.setPrototypeOf(this, InvalidFileTypeError.prototype)
+  }
+}
+
+/**
  * Helper function to format bytes to human-readable string
  */
 function formatBytes(bytes: number): string {

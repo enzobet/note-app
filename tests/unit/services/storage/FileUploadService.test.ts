@@ -3,6 +3,30 @@ import { FileUploadService } from '@/services/storage/FileUploadService';
 import { FileTooLargeError, InvalidFileTypeError } from '@/services/storage/StorageErrors';
 import type { StorageAdapter } from '@/services/storage/StorageAdapter';
 
+// Define Attachment type inline for test
+interface Attachment {
+  id: string;
+  fileName: string;
+  filePath: string;
+  fileSize: number;
+  mimeType: string;
+  uploadedAt: Date;
+  noteId: string;
+}
+
+// Helper to create mock attachment
+function createMockAttachment(filePath: string, noteId: string, file: File): Attachment {
+  return {
+    id: `att-${Date.now()}`,
+    fileName: file.name,
+    filePath,
+    fileSize: file.size,
+    mimeType: file.type,
+    uploadedAt: new Date(),
+    noteId,
+  };
+}
+
 describe('FileUploadService', () => {
   let mockAdapter: StorageAdapter;
   let service: FileUploadService;
@@ -22,7 +46,17 @@ describe('FileUploadService', () => {
       const file = new File(['test content'], 'test.txt', { type: 'text/plain' });
       const noteId = 'note-123';
       
-      vi.mocked(mockAdapter.uploadFile).mockResolvedValue('/attachments/note-123/test.txt');
+      const mockAttachment: Attachment = {
+        id: 'att-123',
+        fileName: 'test.txt',
+        filePath: '/attachments/note-123/test.txt',
+        fileSize: file.size,
+        mimeType: 'text/plain',
+        uploadedAt: new Date(),
+        noteId,
+      };
+      
+      vi.mocked(mockAdapter.uploadFile).mockResolvedValue(mockAttachment);
 
       const result = await service.uploadFile(file, noteId);
 
