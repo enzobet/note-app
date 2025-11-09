@@ -1,5 +1,5 @@
 import { useState, useRef, useCallback } from 'react';
-import { Button, Group, Text, Stack, Progress, CloseButton, Image, Box } from '@mantine/core';
+import { Button, Group, Text, Stack, CloseButton, Image, Box } from '@mantine/core';
 import { IconUpload, IconFile } from '@tabler/icons-react';
 
 export interface FileUploadProps {
@@ -247,7 +247,28 @@ export function FileUpload({
                   {progress < 100 && ' • Uploading...'}
                 </Text>
                 {showProgress && progress < 100 && (
-                  <Progress value={progress} size="xs" role="progressbar" />
+                  <Box
+                    role="progressbar"
+                    aria-valuenow={progress}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    style={{
+                      width: '100%',
+                      height: '4px',
+                      backgroundColor: 'var(--mantine-color-gray-3)',
+                      borderRadius: '2px',
+                      overflow: 'hidden',
+                    }}
+                  >
+                    <Box
+                      style={{
+                        width: `${progress}%`,
+                        height: '100%',
+                        backgroundColor: 'var(--mantine-color-blue-6)',
+                        transition: 'width 0.3s ease',
+                      }}
+                    />
+                  </Box>
                 )}
               </Stack>
             </Group>

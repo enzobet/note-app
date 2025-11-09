@@ -1,5 +1,5 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, waitFor, cleanup } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MantineProvider } from '@mantine/core';
 import { FileUpload } from '@/components/editor/FileUpload';
@@ -15,6 +15,12 @@ describe('FileUpload', () => {
   beforeEach(() => {
     mockOnUpload.mockClear();
     mockOnError.mockClear();
+  });
+
+  afterEach(async () => {
+    cleanup();
+    // Wait for any pending async operations to complete
+    await new Promise(resolve => setTimeout(resolve, 100));
   });
 
   it('should render upload button', () => {
