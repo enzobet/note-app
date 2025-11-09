@@ -73,11 +73,11 @@ describe('LinkUpdater', () => {
       notes[0]!.content = 'No links here'
       updater = new LinkUpdater(notes)
       
-      const originalContent = notes[0]!.content
       const updated = updater.updateLinksOnRename('2', 'New Name')
       const doc = updated.find(n => n.id === '1')
       
-      expect(doc?.content).toBe(originalContent)
+      // Should not be in updated array since it wasn't modified
+      expect(doc).toBeUndefined()
     })
 
     it('should handle special characters in new name', () => {

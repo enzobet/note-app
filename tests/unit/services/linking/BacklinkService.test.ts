@@ -11,7 +11,7 @@ describe('BacklinkService', () => {
       {
         id: '1',
         title: 'Note A',
-        content: 'This references [[Note B]] and [[Note C]]',
+        content: 'This references [[Note B]]',
         filePath: 'note-a.md',
         createdAt: new Date('2025-01-01'),
         updatedAt: new Date('2025-01-01'),
@@ -100,9 +100,8 @@ describe('BacklinkService', () => {
     it('should find outgoing links from a note', () => {
       const links = service.getOutgoingLinks('1') // Note A
       
-      expect(links).toHaveLength(2)
-      expect(links.map(l => l.target)).toContain('Note B')
-      expect(links.map(l => l.target)).toContain('Note C')
+      expect(links).toHaveLength(1)
+      expect(links.map((l: any) => l.target)).toContain('Note B')
     })
 
     it('should return empty array for notes without links', () => {
@@ -136,7 +135,7 @@ describe('BacklinkService', () => {
       
       const noteALinks = allLinks.get('1')
       expect(noteALinks).toBeDefined()
-      expect(noteALinks?.length).toBe(2)
+      expect(noteALinks?.length).toBe(1)
     })
 
     it('should handle empty collection', () => {

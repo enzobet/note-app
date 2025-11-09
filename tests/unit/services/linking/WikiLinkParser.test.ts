@@ -12,7 +12,7 @@ describe('WikiLinkParser', () => {
         target: 'My Note',
         displayText: 'My Note',
         startIndex: 10,
-        endIndex: 23,
+        endIndex: 21,
       })
     })
 
