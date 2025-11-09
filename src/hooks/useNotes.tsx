@@ -4,7 +4,7 @@ import type { StorageAdapter } from '@/services/storage/StorageAdapter'
 import { sanitizeFilename } from '@/utils/validation'
 import { NoteTitleResolver } from '@/services/linking/NoteTitleResolver'
 import { BacklinkService } from '@/services/linking/BacklinkService'
-// import { LinkUpdater } from '@/services/linking/LinkUpdater'
+import { LinkUpdater } from '@/services/linking/LinkUpdater'
 
 /**
  * Notes context value
@@ -54,6 +54,21 @@ export function NotesProvider({ children }: { children: ReactNode }) {
   // Full notes cache for backlink computation
   // Maps note ID to full Note object with content
   const [fullNotesCache, setFullNotesCache] = useState<Map<string, Note>>(new Map())
+
+  // Create linking services with memoization
+  const titleResolver = useMemo(() => new NoteTitleResolver(notes), [notes])
+  
+  // BacklinkService with full notes cache
+  const backlinkService = useMemo(() => {
+    const fullNotes = Array.from(fullNotesCache.values())
+    return fullNotes.length > 0 ? new BacklinkService(fullNotes) : null
+  }, [fullNotesCache])
+  
+  // LinkUpdater service for auto-updating links on rename
+  const linkUpdater = useMemo(() => {
+    const fullNotes = Array.from(fullNotesCache.values())
+    return fullNotes.length > 0 ? new LinkUpdater(fullNotes) : null
+  }, [fullNotesCache])
 
   const loadNotes = useCallback(async () => {
     if (!storageAdapter) {
@@ -252,6 +267,30 @@ tags: []
         const renamedNote = await storageAdapter.renameNote(identifier, newTitle)
         setCurrentNote(renamedNote)
         
+        // Update links in other notes if LinkUpdater is available
+        if (linkUpdater) {
+          try {
+            const updatedNotes = await linkUpdater.updateLinksOnRename(
+              renamedNote.id,
+              newTitle
+            )
+            
+            // Update all affected notes in storage
+            for (const note of updatedNotes) {
+              await storageAdapter.writeNote(note)
+              // Update cache for affected notes
+              setFullNotesCache(prev => {
+                const next = new Map(prev)
+                next.set(note.id, note)
+                return next
+              })
+            }
+          } catch (linkErr) {
+            // Log error but don't fail the rename
+            console.error('Failed to update links:', linkErr)
+          }
+        }
+        
         // Update full notes cache with renamed note
         setFullNotesCache(prev => {
           const next = new Map(prev)
@@ -273,7 +312,7 @@ tags: []
         setIsLoading(false)
       }
     },
-    [storageAdapter, loadNotes]
+    [storageAdapter, loadNotes, linkUpdater] // linkUpdater for auto-update
   )
 
   const searchNotes = useCallback(
@@ -297,15 +336,6 @@ tags: []
   const clearError = useCallback(() => {
     setError(null)
   }, [])
-
-  // Create linking services with memoization
-  const titleResolver = useMemo(() => new NoteTitleResolver(notes), [notes])
-  
-  // BacklinkService with full notes cache
-  const backlinkService = useMemo(() => {
-    const fullNotes = Array.from(fullNotesCache.values())
-    return fullNotes.length > 0 ? new BacklinkService(fullNotes) : null
-  }, [fullNotesCache])
 
   /**
    * Navigate to a wiki link target
