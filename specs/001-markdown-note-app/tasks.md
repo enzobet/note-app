@@ -141,9 +141,9 @@
 - [X] T064 [US2] Add LocalStorageConfig form in src/components/settings/LocalStorageConfig.tsx with directory picker (depends on T063)
 - [X] T065 [US2] Add GitStorageConfig form in src/components/settings/GitStorageConfig.tsx with repo path and options (depends on T063)
 - [X] T066 [US2] Add GoogleDriveConfig form in src/components/settings/GoogleDriveConfig.tsx with OAuth button (depends on T063)
-- [ ] T067 [US2] Implement storage backend switching logic in useSettings hook
-- [ ] T068 [US2] Add settings persistence to localStorage in src/utils/settingsStorage.ts
-- [ ] T069 [US2] Create Settings modal/dialog in src/components/settings/SettingsDialog.tsx (depends on T063-T066)
+- [X] T067 [US2] Implement storage backend switching logic in useSettings hook
+- [X] T068 [US2] Add settings persistence to localStorage in src/utils/settingsStorage.ts
+- [X] T069 [US2] Create SettingsDialog component to wrap StorageSettings (depends on T063-T068)
 
 **Checkpoint**: Users can now choose storage backend, persist notes to any backend, and switch backends while maintaining data
 
