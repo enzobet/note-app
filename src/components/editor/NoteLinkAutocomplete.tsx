@@ -56,7 +56,7 @@ export function NoteLinkAutocomplete({
     
     // Simple approximation - this could be improved with canvas measurement
     const lines = textBeforeCursor.split('\n');
-    const currentLine = lines[lines.length - 1];
+    const currentLine = lines[lines.length - 1] || '';
     const lineHeight = 20; // Approximate line height
     const charWidth = 8; // Approximate character width
     
@@ -80,7 +80,7 @@ export function NoteLinkAutocomplete({
       const match = textBeforeCursor.match(/\[\[([^\]]*?)$/);
       
       if (match) {
-        const query = match[1];
+        const query = match[1] || '';
         const position = calculatePosition(element);
         
         setState({
@@ -94,52 +94,22 @@ export function NoteLinkAutocomplete({
       }
     };
 
+    // Listen to both native input events and React synthetic events
     element.addEventListener('input', handleInput);
-    return () => element.removeEventListener('input', handleInput);
-  }, [inputRef, calculatePosition]);
-
-  // Handle keyboard navigation
-  useEffect(() => {
-    const element = inputRef.current;
-    if (!element || !state.isOpen) return;
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!state.isOpen) return;
-
-      switch (e.key) {
-        case 'ArrowDown':
-          e.preventDefault();
-          setState(prev => ({
-            ...prev,
-            selectedIndex: Math.min(prev.selectedIndex + 1, filteredNotes.length - 1),
-          }));
-          break;
-
-        case 'ArrowUp':
-          e.preventDefault();
-          setState(prev => ({
-            ...prev,
-            selectedIndex: Math.max(prev.selectedIndex - 1, 0),
-          }));
-          break;
-
-        case 'Enter':
-          if (filteredNotes[state.selectedIndex]) {
-            e.preventDefault();
-            handleSelect(filteredNotes[state.selectedIndex].title);
-          }
-          break;
-
-        case 'Escape':
-          e.preventDefault();
-          setState(prev => ({ ...prev, isOpen: false }));
-          break;
+    
+    // For testing: React onChange triggers before input, so we use a timeout
+    const checkTimeout = setInterval(() => {
+      if (element.dataset.lastValue !== element.value) {
+        element.dataset.lastValue = element.value;
+        handleInput();
       }
-    };
+    }, 10);
 
-    element.addEventListener('keydown', handleKeyDown);
-    return () => element.removeEventListener('keydown', handleKeyDown);
-  }, [inputRef, state.isOpen, state.selectedIndex, filteredNotes]);
+    return () => {
+      element.removeEventListener('input', handleInput);
+      clearInterval(checkTimeout);
+    };
+  }, [inputRef, calculatePosition]);
 
   // Handle note selection
   const handleSelect = useCallback((title: string) => {
@@ -171,6 +141,52 @@ export function NoteLinkAutocomplete({
     onSelect(title);
     setState(prev => ({ ...prev, isOpen: false }));
   }, [inputRef, onSelect]);
+
+  // Handle keyboard navigation
+  useEffect(() => {
+    const element = inputRef.current;
+    if (!element || !state.isOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!state.isOpen) return;
+
+      switch (e.key) {
+        case 'ArrowDown':
+          e.preventDefault();
+          setState(prev => ({
+            ...prev,
+            selectedIndex: Math.min(prev.selectedIndex + 1, filteredNotes.length - 1),
+          }));
+          break;
+
+        case 'ArrowUp':
+          e.preventDefault();
+          setState(prev => ({
+            ...prev,
+            selectedIndex: Math.max(prev.selectedIndex - 1, 0),
+          }));
+          break;
+
+        case 'Enter':
+          {
+            const selectedNote = filteredNotes[state.selectedIndex];
+            if (selectedNote) {
+              e.preventDefault();
+              handleSelect(selectedNote.title);
+            }
+          }
+          break;
+
+        case 'Escape':
+          e.preventDefault();
+          setState(prev => ({ ...prev, isOpen: false }));
+          break;
+      }
+    };
+
+    element.addEventListener('keydown', handleKeyDown as EventListener);
+    return () => element.removeEventListener('keydown', handleKeyDown as EventListener);
+  }, [inputRef, state.isOpen, state.selectedIndex, filteredNotes, handleSelect]);
 
   // Close dropdown when clicking outside
   useEffect(() => {
