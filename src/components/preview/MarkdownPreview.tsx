@@ -2,17 +2,26 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import rehypeSanitize from 'rehype-sanitize'
 import { Box } from '@mantine/core'
+import { WikiLink } from './WikiLink'
+import { remarkWikiLink } from '@/services/markdown/plugins/remarkWikiLink'
 import './MarkdownPreview.css'
 
 interface MarkdownPreviewProps {
   content: string
   className?: string
+  onWikiLinkClick?: (target: string) => void
+  checkLinkExists?: (target: string) => boolean
 }
 
 /**
  * MarkdownPreview component for rendering markdown as HTML
  */
-export function MarkdownPreview({ content, className }: MarkdownPreviewProps) {
+export function MarkdownPreview({ 
+  content, 
+  className,
+  onWikiLinkClick,
+  checkLinkExists,
+}: MarkdownPreviewProps) {
   if (!content || content.trim() === '') {
     return null
   }
@@ -20,50 +29,33 @@ export function MarkdownPreview({ content, className }: MarkdownPreviewProps) {
   return (
     <Box className={`markdown-preview ${className ?? ''}`}>
       <ReactMarkdown
-        remarkPlugins={[remarkGfm]}
+        remarkPlugins={[remarkGfm, remarkWikiLink]}
         rehypePlugins={[rehypeSanitize]}
         components={{
-          // Custom renderer for wiki-style links
-          text: ({ children }) => {
-            const text = String(children)
-            const wikiLinkRegex = /\[\[([^\]]+)\]\]/g
-
-            if (!wikiLinkRegex.test(text)) {
-              return <>{text}</>
-            }
-
-            const parts: React.ReactNode[] = []
-            let lastIndex = 0
-            let match
-
-            wikiLinkRegex.lastIndex = 0
-            while ((match = wikiLinkRegex.exec(text)) !== null) {
-              // Add text before the match
-              if (match.index > lastIndex) {
-                parts.push(text.substring(lastIndex, match.index))
-              }
-
-              // Add the wiki link
-              const linkText = match[1]
-              parts.push(
-                <a
-                  key={match.index}
-                  href={`#/note/${encodeURIComponent(linkText ?? '')}`}
-                  className="wiki-link"
-                >
-                  {linkText}
-                </a>
+          // Custom renderer for wiki links (created by remarkWikiLink plugin)
+          a: ({ href, children }) => {
+            // Check if this is a wiki link (has wiki: protocol)
+            if (href?.startsWith('wiki:')) {
+              const target = href.slice(5) // Remove 'wiki:' prefix
+              const displayText = String(children)
+              const exists = checkLinkExists ? checkLinkExists(target) : true
+              
+              return (
+                <WikiLink
+                  target={target}
+                  displayText={displayText}
+                  exists={exists}
+                  onClick={onWikiLinkClick || (() => {})}
+                />
               )
-
-              lastIndex = match.index + match[0].length
             }
-
-            // Add remaining text
-            if (lastIndex < text.length) {
-              parts.push(text.substring(lastIndex))
-            }
-
-            return <>{parts}</>
+            
+            // Regular link
+            return (
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {children}
+              </a>
+            )
           },
         }}
       >

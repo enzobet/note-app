@@ -172,7 +172,7 @@
 - [X] T079 [P] [US3] Create BacklinkService in src/services/linking/BacklinkService.ts to compute reverse links
 - [X] T080 [US3] Create LinkUpdater service in src/services/linking/LinkUpdater.ts for auto-update on rename
 - [X] T081 [P] [US3] Create WikiLink component in src/components/preview/WikiLink.tsx as clickable link with navigation
-- [ ] T082 [US3] Integrate remarkWikiLink plugin into MarkdownParser configuration (depends on T077, T081)
+- [X] T082 [US3] Integrate remarkWikiLink plugin into MarkdownParser configuration (depends on T077, T081)
 - [ ] T083 [US3] Add link navigation handler in useNotes hook to open target notes
 - [ ] T084 [US3] Add "create new note" prompt for broken links in src/components/dialogs/CreateNoteDialog.tsx
 - [X] T085 [P] [US3] Create BacklinksPanel component in src/components/sidebar/BacklinksPanel.tsx showing incoming links
