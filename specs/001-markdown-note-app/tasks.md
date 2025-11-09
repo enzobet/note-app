@@ -118,17 +118,17 @@
 
 > **NOTE: Write these tests FIRST, ensure they FAIL before implementation**
 
-- [ ] T047 [P] [US2] Contract test for LocalStorageAdapter in tests/integration/storage/LocalStorageAdapter.test.ts
-- [ ] T048 [P] [US2] Contract test for GitStorageAdapter in tests/integration/storage/GitStorageAdapter.test.ts
-- [ ] T049 [P] [US2] Contract test for GoogleDriveStorageAdapter in tests/integration/storage/GoogleDriveStorageAdapter.test.ts
-- [ ] T050 [P] [US2] Unit test for file path sanitization in tests/unit/utils/pathUtils.test.ts
-- [ ] T051 [P] [US2] Component test for StorageSettings in tests/unit/components/settings/StorageSettings.test.tsx
-- [ ] T052 [US2] Integration test for backend switching in tests/integration/storage-backend-switch.test.ts
+- [X] T047 [P] [US2] Contract test for LocalStorageAdapter in tests/integration/storage/LocalStorageAdapter.test.ts
+- [X] T048 [P] [US2] Contract test for GitStorageAdapter in tests/integration/storage/GitStorageAdapter.test.ts
+- [X] T049 [P] [US2] Contract test for GoogleDriveStorageAdapter in tests/integration/storage/GoogleDriveStorageAdapter.test.ts
+- [X] T050 [P] [US2] Unit test for file path sanitization in tests/unit/utils/pathUtils.test.ts
+- [X] T051 [P] [US2] Component test for StorageSettings in tests/unit/components/settings/StorageSettings.test.tsx
+- [X] T052 [US2] Integration test for backend switching in tests/integration/storage-backend-switch.test.tsx
 
 ### Implementation for User Story 2
 
-- [ ] T053 [P] [US2] Create path utility functions in src/utils/pathUtils.ts for sanitization and validation
-- [ ] T054 [P] [US2] Create file serialization utilities in src/utils/fileUtils.ts for frontmatter parsing
+- [X] T053 [P] [US2] Create path utility functions in src/utils/pathUtils.ts for sanitization and validation
+- [X] T054 [P] [US2] Create file serialization utilities in src/utils/fileUtils.ts for frontmatter parsing
 - [ ] T055 [US2] Implement LocalStorageAdapter in src/services/storage/LocalStorageAdapter.ts using File System Access API (depends on T021, T053, T054)
 - [ ] T056 [US2] Implement file watcher in LocalStorageAdapter for external changes detection
 - [ ] T057 [P] [US2] Implement GitStorageAdapter in src/services/storage/GitStorageAdapter.ts using isomorphic-git (depends on T021, T053, T054)
