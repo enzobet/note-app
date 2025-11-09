@@ -1,0 +1,32 @@
+.note-link-autocomplete {
+  max-width: 400px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.autocomplete-item {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.autocomplete-item:hover,
+.autocomplete-item.selected {
+  background-color: var(--mantine-color-blue-light);
+}
+
+.autocomplete-item.selected {
+  outline: 2px solid var(--mantine-color-blue-filled);
+  outline-offset: -2px;
+}
+
+/* Dark mode support */
+[data-mantine-color-scheme='dark'] .autocomplete-item:hover,
+[data-mantine-color-scheme='dark'] .autocomplete-item.selected {
+  background-color: var(--mantine-color-dark-5);
+}
+
+[data-mantine-color-scheme='dark'] .autocomplete-item.selected {
+  outline-color: var(--mantine-color-blue-6);
+}
