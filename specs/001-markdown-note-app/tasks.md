@@ -192,18 +192,18 @@
 
 ### Tests for User Story 4 (TDD - Write First) ⚠️
 
-- [ ] T089 [P] [US4] Unit test for file upload size validation in tests/unit/services/storage/FileUploadService.test.ts
-- [ ] T090 [P] [US4] Unit test for filename generation in tests/unit/utils/fileNaming.test.ts
-- [ ] T091 [P] [US4] Unit test for MIME type detection in tests/unit/utils/mimeTypes.test.ts
-- [ ] T092 [P] [US4] Component test for FileUpload in tests/unit/components/editor/FileUpload.test.tsx
-- [ ] T093 [P] [US4] Component test for ImagePreview in tests/unit/components/preview/ImagePreview.test.tsx
-- [ ] T094 [P] [US4] Component test for AttachmentLink in tests/unit/components/preview/AttachmentLink.test.tsx
-- [ ] T095 [US4] Integration test for file upload and storage in tests/integration/file-upload.test.ts
+- [X] T089 [P] [US4] Unit test for file upload size validation in tests/unit/services/storage/FileUploadService.test.ts
+- [X] T090 [P] [US4] Unit test for filename generation in tests/unit/utils/fileNaming.test.ts
+- [X] T091 [P] [US4] Unit test for MIME type detection in tests/unit/utils/mimeTypes.test.ts
+- [X] T092 [P] [US4] Component test for FileUpload in tests/unit/components/editor/FileUpload.test.tsx
+- [X] T093 [P] [US4] Component test for ImagePreview in tests/unit/components/preview/ImagePreview.test.tsx
+- [X] T094 [P] [US4] Component test for AttachmentLink in tests/unit/components/preview/AttachmentLink.test.tsx
+- [X] T095 [US4] Integration test for file upload and storage in tests/integration/file-upload.test.ts
 
 ### Implementation for User Story 4
 
-- [ ] T096 [P] [US4] Create file naming utility in src/utils/fileNaming.ts for timestamp-based naming
-- [ ] T097 [P] [US4] Create MIME type detection in src/utils/mimeTypes.ts
+- [X] T096 [P] [US4] Create file naming utility in src/utils/fileNaming.ts for timestamp-based naming
+- [X] T097 [P] [US4] Create MIME type detection in src/utils/mimeTypes.ts
 - [ ] T098 [US4] Implement uploadFile method in all storage adapters (Local, Git, Drive)
 - [ ] T099 [US4] Implement readFile and deleteFile methods in all storage adapters
 - [ ] T100 [P] [US4] Create FileUploadService in src/services/storage/FileUploadService.ts with size validation
