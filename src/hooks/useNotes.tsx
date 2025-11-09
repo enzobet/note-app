@@ -3,7 +3,7 @@ import type { Note, NoteMetadata } from '@/models'
 import type { StorageAdapter } from '@/services/storage/StorageAdapter'
 import { sanitizeFilename } from '@/utils/validation'
 import { NoteTitleResolver } from '@/services/linking/NoteTitleResolver'
-// import { BacklinkService } from '@/services/linking/BacklinkService'
+import { BacklinkService } from '@/services/linking/BacklinkService'
 // import { LinkUpdater } from '@/services/linking/LinkUpdater'
 
 /**
@@ -50,6 +50,10 @@ export function NotesProvider({ children }: { children: ReactNode }) {
   const [storageAdapter, setStorageAdapter] = useState<StorageAdapter | null>(null)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<Error | null>(null)
+  
+  // Full notes cache for backlink computation
+  // Maps note ID to full Note object with content
+  const [fullNotesCache, setFullNotesCache] = useState<Map<string, Note>>(new Map())
 
   const loadNotes = useCallback(async () => {
     if (!storageAdapter) {
@@ -83,6 +87,13 @@ export function NotesProvider({ children }: { children: ReactNode }) {
       try {
         const note = await storageAdapter.readNote(identifier)
         setCurrentNote(note)
+        
+        // Add to full notes cache for backlink computation
+        setFullNotesCache(prev => {
+          const next = new Map(prev)
+          next.set(note.id, note)
+          return next
+        })
       } catch (err) {
         setError(err instanceof Error ? err : new Error('Failed to load note'))
       } finally {
@@ -133,6 +144,14 @@ tags: []
 
         const savedNote = await storageAdapter.writeNote(newNote)
         setCurrentNote(savedNote)
+        
+        // Add to full notes cache
+        setFullNotesCache(prev => {
+          const next = new Map(prev)
+          next.set(savedNote.id, savedNote)
+          return next
+        })
+        
         await loadNotes() // Refresh list
         return savedNote
       } catch (err) {
@@ -162,6 +181,14 @@ tags: []
           updatedAt: new Date(),
         })
         setCurrentNote(updatedNote)
+        
+        // Update full notes cache
+        setFullNotesCache(prev => {
+          const next = new Map(prev)
+          next.set(updatedNote.id, updatedNote)
+          return next
+        })
+        
         await loadNotes() // Refresh list
       } catch (err) {
         setError(err instanceof Error ? err : new Error('Failed to update note'))
@@ -187,6 +214,20 @@ tags: []
         if (currentNote?.id === identifier || currentNote?.filePath === identifier) {
           setCurrentNote(null)
         }
+        
+        // Remove from full notes cache
+        setFullNotesCache(prev => {
+          const next = new Map(prev)
+          // Try to find and remove by ID or filePath
+          const noteToDelete = Array.from(prev.values()).find(
+            n => n.id === identifier || n.filePath === identifier
+          )
+          if (noteToDelete) {
+            next.delete(noteToDelete.id)
+          }
+          return next
+        })
+        
         await loadNotes() // Refresh list
       } catch (err) {
         setError(err instanceof Error ? err : new Error('Failed to delete note'))
@@ -210,6 +251,21 @@ tags: []
       try {
         const renamedNote = await storageAdapter.renameNote(identifier, newTitle)
         setCurrentNote(renamedNote)
+        
+        // Update full notes cache with renamed note
+        setFullNotesCache(prev => {
+          const next = new Map(prev)
+          // Remove old entry and add new one
+          const oldNote = Array.from(prev.values()).find(
+            n => n.id === identifier || n.filePath === identifier
+          )
+          if (oldNote) {
+            next.delete(oldNote.id)
+          }
+          next.set(renamedNote.id, renamedNote)
+          return next
+        })
+        
         await loadNotes() // Refresh list
       } catch (err) {
         setError(err instanceof Error ? err : new Error('Failed to rename note'))
@@ -245,10 +301,11 @@ tags: []
   // Create linking services with memoization
   const titleResolver = useMemo(() => new NoteTitleResolver(notes), [notes])
   
-  // BacklinkService will be integrated later when we have full note content
-  // const backlinkService = useMemo(() => {
-  //   return new BacklinkService(fullNotes)
-  // }, [fullNotes])
+  // BacklinkService with full notes cache
+  const backlinkService = useMemo(() => {
+    const fullNotes = Array.from(fullNotesCache.values())
+    return fullNotes.length > 0 ? new BacklinkService(fullNotes) : null
+  }, [fullNotesCache])
 
   /**
    * Navigate to a wiki link target
@@ -284,12 +341,15 @@ tags: []
    * Returns metadata of notes that link to the specified note
    */
   const getBacklinks = useCallback(
-    (_noteId: string): NoteMetadata[] => {
-      // This will be fully implemented when we integrate BacklinkService
-      // For now, return empty array
-      return []
+    (noteId: string): NoteMetadata[] => {
+      if (!backlinkService) {
+        // No backlink service available yet - need full notes in cache
+        return []
+      }
+      
+      return backlinkService.getBacklinks(noteId)
     },
-    []
+    [backlinkService]
   )
 
   const value: NotesContextValue = {
