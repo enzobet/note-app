@@ -1,4 +1,4 @@
-import type { StorageType } from './StorageBackend'
+import { StorageType } from './StorageBackend'
 
 /**
  * User settings entity for application configuration
@@ -111,9 +111,9 @@ export interface KeyboardShortcuts {
  */
 export const DEFAULT_SETTINGS: UserSettings = {
   theme: 'auto',
-  storageBackend: 'local',
+  storageBackend: StorageType.Local,
   storageConfig: {
-    type: 'local',
+    type: StorageType.Local,
     rootDirectory: './notes',
   },
   editor: {

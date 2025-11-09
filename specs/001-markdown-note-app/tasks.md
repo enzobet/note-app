@@ -137,10 +137,10 @@
 - [X] T060 [US2] Implement OAuth2 authentication flow in src/services/auth/GoogleAuth.ts for Drive adapter (depends on T059)
 - [X] T061 [US2] Add token refresh logic in GoogleDriveStorageAdapter for expired tokens (depends on T059, T060)
 - [X] T062 [US2] Implement offline queue in GoogleDriveStorageAdapter for pending changes (depends on T059)
-- [ ] T063 [P] [US2] Create StorageSettings component in src/components/settings/StorageSettings.tsx with backend selector
-- [ ] T064 [US2] Add LocalStorageConfig form in src/components/settings/LocalStorageConfig.tsx with directory picker (depends on T063)
-- [ ] T065 [US2] Add GitStorageConfig form in src/components/settings/GitStorageConfig.tsx with repo path and options (depends on T063)
-- [ ] T066 [US2] Add GoogleDriveConfig form in src/components/settings/GoogleDriveConfig.tsx with OAuth button (depends on T063)
+- [X] T063 [P] [US2] Create StorageSettings component in src/components/settings/StorageSettings.tsx with backend selector
+- [X] T064 [US2] Add LocalStorageConfig form in src/components/settings/LocalStorageConfig.tsx with directory picker (depends on T063)
+- [X] T065 [US2] Add GitStorageConfig form in src/components/settings/GitStorageConfig.tsx with repo path and options (depends on T063)
+- [X] T066 [US2] Add GoogleDriveConfig form in src/components/settings/GoogleDriveConfig.tsx with OAuth button (depends on T063)
 - [ ] T067 [US2] Implement storage backend switching logic in useSettings hook
 - [ ] T068 [US2] Add settings persistence to localStorage in src/utils/settingsStorage.ts
 - [ ] T069 [US2] Create Settings modal/dialog in src/components/settings/SettingsDialog.tsx (depends on T063-T066)
