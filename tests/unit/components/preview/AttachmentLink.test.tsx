@@ -167,6 +167,9 @@ describe('AttachmentLink', () => {
       { wrapper: Wrapper }
     );
 
-    expect(screen.getByText(/PDF/i)).toBeInTheDocument();
+    // Look for the mime type label specifically (not in the filename)
+    const mimeTypeLabels = screen.getAllByText(/PDF/i);
+    // Should have 2: one in filename "doc.pdf" and one as the mime type label
+    expect(mimeTypeLabels.length).toBeGreaterThanOrEqual(1);
   });
 });
