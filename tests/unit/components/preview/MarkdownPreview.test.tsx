@@ -112,7 +112,8 @@ describe('MarkdownPreview Component', () => {
     }
 
     const { container } = render(<MarkdownPreview content="" />)
-    expect(container.textContent).toBe('')
+    // Component returns null for empty content, so there should be no markdown-preview element
+    expect(container.querySelector('.markdown-preview')).toBeNull()
   })
 
   it('should sanitize dangerous HTML', () => {
