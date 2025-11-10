@@ -254,24 +254,24 @@
 
 **Independent Test**: Create diagrams with Mermaid syntax, verify rendering, edit diagram code, handle errors gracefully
 
-### Tests for User Story 6 (TDD - Write First) ⚠️
+### Tests for User Story 6 (TDD - Write First) ✅
 
-- [ ] T121 [P] [US6] Unit test for Mermaid detection in tests/unit/services/markdown/DiagramDetector.test.ts
-- [ ] T122 [P] [US6] Component test for MermaidDiagram in tests/unit/components/preview/MermaidDiagram.test.tsx
-- [ ] T123 [US6] Integration test for diagram error handling in tests/integration/diagram-rendering.test.ts
+- [X] T121 [P] [US6] Unit test for Mermaid detection in tests/unit/services/markdown/DiagramDetector.test.ts
+- [X] T122 [P] [US6] Component test for MermaidDiagram in tests/unit/components/preview/MermaidDiagram.test.tsx
+- [X] T123 [US6] Integration test for diagram error handling in tests/integration/diagram-rendering.test.ts
 
 ### Implementation for User Story 6
 
-- [ ] T124 [P] [US6] Install mermaid dependency
-- [ ] T125 [P] [US6] Create MermaidDiagram component in src/components/preview/MermaidDiagram.tsx with diagram rendering
-- [ ] T126 [US6] Initialize Mermaid with configuration in src/services/diagram/mermaidConfig.ts
-- [ ] T127 [US6] Add Mermaid code block detection in MarkdownPreview (detect ` ```mermaid`)
-- [ ] T128 [US6] Integrate MermaidDiagram into MarkdownPreview for diagram blocks (depends on T125)
-- [ ] T129 [US6] Add error handling for invalid Mermaid syntax with user-friendly error messages
-- [ ] T130 [US6] Add click-to-edit functionality for diagrams (show code editor on click)
-- [ ] T131 [US6] Support all required diagram types (flowchart, sequence, class, ER, gantt) in Mermaid config
+- [X] T124 [P] [US6] Install mermaid dependency
+- [X] T125 [P] [US6] Create MermaidDiagram component in src/components/preview/MermaidDiagram.tsx with diagram rendering
+- [X] T126 [US6] Initialize Mermaid with configuration in src/services/diagram/mermaidConfig.ts
+- [X] T127 [US6] Add Mermaid code block detection in MarkdownPreview (detect ` ```mermaid`)
+- [X] T128 [US6] Integrate MermaidDiagram into MarkdownPreview for diagram blocks (depends on T125)
+- [X] T129 [US6] Add error handling for invalid Mermaid syntax with user-friendly error messages
+- [X] T130 [US6] Add click-to-edit functionality for diagrams (show code editor on click)
+- [X] T131 [US6] Support all required diagram types (flowchart, sequence, class, ER, gantt) in Mermaid config
 
-**Checkpoint**: Diagrams render from Mermaid syntax, users can edit diagram code inline, errors display gracefully
+**Checkpoint**: Diagrams render from Mermaid syntax, users can edit diagram code inline, errors display gracefully ✅
 
 ---
 

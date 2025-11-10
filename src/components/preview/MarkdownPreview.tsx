@@ -6,6 +6,7 @@ import { WikiLink } from './WikiLink'
 import { ImagePreview } from './ImagePreview'
 import { AttachmentLink } from './AttachmentLink'
 import { CodeBlock } from './CodeBlock'
+import { MermaidDiagram } from './MermaidDiagram'
 import { remarkWikiLink } from '@/services/markdown/plugins/remarkWikiLink'
 import './MarkdownPreview.css'
 
@@ -49,6 +50,11 @@ export function MarkdownPreview({
             // Inline code - use default rendering
             if (isInline) {
               return <code className={className} {...props}>{children}</code>
+            }
+            
+            // Check if it's a Mermaid diagram
+            if (language === 'mermaid' || language === 'mmd') {
+              return <MermaidDiagram code={code} showEditButton={false} />
             }
             
             // Block code - use CodeBlock component with syntax highlighting
