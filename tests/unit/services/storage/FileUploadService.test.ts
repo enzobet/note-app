@@ -60,7 +60,7 @@ describe('FileUploadService', () => {
 
       const result = await service.uploadFile(file, noteId);
 
-      expect(result).toBe('/attachments/note-123/test.txt');
+      expect(result).toEqual(mockAttachment); // Now returns the full attachment
       expect(mockAdapter.uploadFile).toHaveBeenCalledWith(file, noteId);
     });
 
@@ -87,7 +87,7 @@ describe('FileUploadService', () => {
 
       const result = await service.uploadFile(maxFile, noteId);
 
-      expect(result).toBe('/attachments/note-123/max.pdf');
+      expect(result).toEqual(mockAttachment); // Returns full attachment
       expect(mockAdapter.uploadFile).toHaveBeenCalled();
     });
 
@@ -100,11 +100,17 @@ describe('FileUploadService', () => {
     });
 
     it('should accept common image types', async () => {
-      const imageTypes = ['image/png', 'image/jpeg', 'image/gif', 'image/webp', 'image/svg+xml'];
+      const imageTypes = [
+        { type: 'image/png', ext: 'png' },
+        { type: 'image/jpeg', ext: 'jpg' },
+        { type: 'image/gif', ext: 'gif' },
+        { type: 'image/webp', ext: 'webp' },
+        { type: 'image/svg+xml', ext: 'svg' },
+      ];
 
-      for (const type of imageTypes) {
-        const file = new File(['image'], `test.${type.split('/')[1]}`, { type });
-        const mockAttachment = createMockAttachment(`/attachments/note-123/test.${type.split('/')[1]}`, 'note-123', file);
+      for (const { type, ext } of imageTypes) {
+        const file = new File(['image'], `test.${ext}`, { type });
+        const mockAttachment = createMockAttachment(`/attachments/note-123/test.${ext}`, 'note-123', file);
         vi.mocked(mockAdapter.uploadFile).mockResolvedValue(mockAttachment);
 
         const result = await service.uploadFile(file, 'note-123');
@@ -135,7 +141,7 @@ describe('FileUploadService', () => {
 
       const result = await service.uploadFile(file, 'note-123', { retryOnConflict: true });
 
-      expect(result).toBe('/attachments/note-123/test-1.txt');
+      expect(result.filePath).toBe('/attachments/note-123/test-1.txt');
     });
 
     it('should include timestamp in filename when preserveOriginalName is false', async () => {
@@ -145,7 +151,7 @@ describe('FileUploadService', () => {
 
       const result = await service.uploadFile(file, 'note-123', { preserveOriginalName: false });
 
-      expect(result).toMatch(/\/attachments\/note-123\/\d{8}-\d{6}-test\.txt/);
+      expect(result.filePath).toMatch(/\/attachments\/note-123\/\d{8}-\d{6}-test\.txt/);
     });
   });
 

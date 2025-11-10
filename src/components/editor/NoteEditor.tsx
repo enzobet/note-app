@@ -96,11 +96,12 @@ export function NoteEditor({ note }: NoteEditorProps) {
     try {
       setUploadError(null)
       const fileUploadService = new FileUploadService(storageAdapter)
-      const filePath = await fileUploadService.uploadFile(file, currentNote.id)
+      const attachment = await fileUploadService.uploadFile(file, currentNote.id)
 
       // Insert markdown based on file type
-      const fileName = file.name
-      const fileType = file.type
+      const fileName = attachment.fileName
+      const fileType = attachment.mimeType
+      const filePath = attachment.filePath
       let markdownInsert = ''
 
       if (isImageType(fileType)) {
@@ -114,6 +115,17 @@ export function NoteEditor({ note }: NoteEditorProps) {
       // Insert at the end of content with newlines
       const newContent = content ? `${content}\n\n${markdownInsert}\n` : `${markdownInsert}\n`
       setContent(newContent)
+
+      // Update note's attachments array
+      const updatedNote = {
+        ...currentNote,
+        content: newContent,
+        attachments: [...(currentNote.attachments || []), attachment],
+        updatedAt: new Date(),
+      }
+      setCurrentNote(updatedNote)
+      await updateNote(updatedNote)
+
       setShowFileUpload(false)
     } catch (err) {
       setUploadError(err instanceof Error ? err.message : 'Upload failed')
