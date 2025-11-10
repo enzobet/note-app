@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { MantineProvider } from '@mantine/core';
 import { ImagePreview } from '@/components/preview/ImagePreview';
 
@@ -67,8 +67,10 @@ describe('ImagePreview', () => {
     const img = screen.getByRole('img');
     img.dispatchEvent(new Event('error'));
 
-    expect(onError).toHaveBeenCalled();
-    expect(screen.getByText(/failed to load/i)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(onError).toHaveBeenCalled();
+      expect(screen.getByText(/failed to load/i)).toBeInTheDocument();
+    });
   });
 
   it('should support click to zoom', async () => {
