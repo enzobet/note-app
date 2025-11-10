@@ -204,47 +204,47 @@
 
 - [X] T096 [P] [US4] Create file naming utility in src/utils/fileNaming.ts for timestamp-based naming
 - [X] T097 [P] [US4] Create MIME type detection in src/utils/mimeTypes.ts
-- [ ] T098 [US4] Implement uploadFile method in all storage adapters (Local, Git, Drive)
-- [ ] T099 [US4] Implement readFile and deleteFile methods in all storage adapters
-- [ ] T100 [P] [US4] Create FileUploadService in src/services/storage/FileUploadService.ts with size validation
-- [ ] T101 [P] [US4] Create FileUpload component in src/components/editor/FileUpload.tsx with drag-and-drop support
-- [ ] T102 [US4] Add file upload button to editor toolbar in src/components/editor/EditorToolbar.tsx (depends on T101)
-- [ ] T103 [US4] Integrate file upload with markdown insertion (insert `![](path)` or `[filename](path)`) (depends on T101)
-- [ ] T104 [P] [US4] Create ImagePreview component in src/components/preview/ImagePreview.tsx for inline image rendering
-- [ ] T105 [P] [US4] Create AttachmentLink component in src/components/preview/AttachmentLink.tsx for non-image files
-- [ ] T106 [US4] Integrate image and attachment rendering into MarkdownPreview component (depends on T104, T105)
-- [ ] T107 [US4] Add attachment metadata tracking in Note model (update attachments array)
-- [ ] T108 [US4] Add attachment cleanup on note deletion in storage adapters
+- [X] T098 [US4] Implement uploadFile method in all storage adapters (Local, Git, Drive)
+- [X] T099 [US4] Implement readFile and deleteFile methods in all storage adapters
+- [X] T100 [P] [US4] Create FileUploadService in src/services/storage/FileUploadService.ts with size validation
+- [X] T101 [P] [US4] Create FileUpload component in src/components/editor/FileUpload.tsx with drag-and-drop support
+- [X] T102 [US4] Add file upload button to editor toolbar in src/components/editor/EditorToolbar.tsx (depends on T101)
+- [X] T103 [US4] Integrate file upload with markdown insertion (insert `![](path)` or `[filename](path)`) (depends on T101)
+- [X] T104 [P] [US4] Create ImagePreview component in src/components/preview/ImagePreview.tsx for inline image rendering
+- [X] T105 [P] [US4] Create AttachmentLink component in src/components/preview/AttachmentLink.tsx for non-image files
+- [X] T106 [US4] Integrate image and attachment rendering into MarkdownPreview component (depends on T104, T105)
+- [X] T107 [US4] Add attachment metadata tracking in Note model (update attachments array)
+- [X] T108 [US4] Add attachment cleanup on note deletion in storage adapters
 
 **Checkpoint**: Users can upload files, see images inline, download other attachments, with all files stored properly in storage backend
 
 ---
 
-## Phase 7: User Story 5 - Code Snippets and Syntax Highlighting (Priority: P3)
+## Phase 7: User Story 5 - Code Snippets and Syntax Highlighting (Priority: P3) ✅
 
 **Goal**: Syntax-highlighted code blocks with copy functionality
 
 **Independent Test**: Create code blocks in multiple languages, verify highlighting, test copy button, check theme switching
 
-### Tests for User Story 5 (TDD - Write First) ⚠️
+### Tests for User Story 5 (TDD - Write First) ✅
 
-- [ ] T109 [P] [US5] Unit test for code block detection in tests/unit/services/markdown/CodeBlockParser.test.ts
-- [ ] T110 [P] [US5] Component test for CodeBlock in tests/unit/components/preview/CodeBlock.test.tsx
-- [ ] T111 [P] [US5] Component test for CopyButton in tests/unit/components/preview/CopyButton.test.tsx
-- [ ] T112 [US5] Integration test for syntax highlighting themes in tests/integration/syntax-highlighting.test.ts
+- [X] T109 [P] [US5] Unit test for code block detection in tests/unit/services/markdown/CodeBlockParser.test.ts
+- [X] T110 [P] [US5] Component test for CodeBlock in tests/unit/components/preview/CodeBlock.test.tsx
+- [X] T111 [P] [US5] Component test for CopyButton in tests/unit/components/preview/CopyButton.test.tsx
+- [X] T112 [US5] Integration test for syntax highlighting themes in tests/integration/syntax-highlighting.test.tsx
 
 ### Implementation for User Story 5
 
-- [ ] T113 [P] [US5] Install react-syntax-highlighter and @types/react-syntax-highlighter dependencies
-- [ ] T114 [P] [US5] Create CodeBlock component in src/components/preview/CodeBlock.tsx with syntax highlighting
-- [ ] T115 [US5] Configure Prism highlighter with supported languages in src/components/preview/codeLanguages.ts
-- [ ] T116 [US5] Add light and dark themes for syntax highlighting in src/styles/codeThemes.ts
-- [ ] T117 [P] [US5] Create CopyButton component in src/components/preview/CopyButton.tsx using Clipboard API
-- [ ] T118 [US5] Integrate CodeBlock into MarkdownPreview for fenced code blocks (depends on T114, T117)
-- [ ] T119 [US5] Add line numbers support to CodeBlock component (depends on T114)
-- [ ] T120 [US5] Wire theme switching to update syntax highlighting theme (depends on T116)
+- [X] T113 [P] [US5] Install react-syntax-highlighter and @types/react-syntax-highlighter dependencies
+- [X] T114 [P] [US5] Create CodeBlock component in src/components/preview/CodeBlock.tsx with syntax highlighting
+- [X] T115 [US5] Configure Prism highlighter with supported languages in src/components/preview/codeLanguages.ts
+- [X] T116 [US5] Add light and dark themes for syntax highlighting in src/styles/codeThemes.ts
+- [X] T117 [P] [US5] Create CopyButton component in src/components/preview/CopyButton.tsx using Clipboard API
+- [X] T118 [US5] Integrate CodeBlock into MarkdownPreview for fenced code blocks (depends on T114, T117)
+- [X] T119 [US5] Add line numbers support to CodeBlock component (depends on T114)
+- [X] T120 [US5] Wire theme switching to update syntax highlighting theme (depends on T116)
 
-**Checkpoint**: Code snippets render with syntax highlighting in multiple languages, with copy functionality and theme support
+**Checkpoint**: Code snippets render with syntax highlighting in multiple languages, with copy functionality and theme support ✅
 
 ---
 

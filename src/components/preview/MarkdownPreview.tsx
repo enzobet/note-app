@@ -5,6 +5,7 @@ import { Box } from '@mantine/core'
 import { WikiLink } from './WikiLink'
 import { ImagePreview } from './ImagePreview'
 import { AttachmentLink } from './AttachmentLink'
+import { CodeBlock } from './CodeBlock'
 import { remarkWikiLink } from '@/services/markdown/plugins/remarkWikiLink'
 import './MarkdownPreview.css'
 
@@ -13,6 +14,7 @@ interface MarkdownPreviewProps {
   className?: string
   onWikiLinkClick?: (target: string) => void
   checkLinkExists?: (target: string) => boolean
+  showLineNumbers?: boolean
 }
 
 /**
@@ -23,6 +25,7 @@ export function MarkdownPreview({
   className,
   onWikiLinkClick,
   checkLinkExists,
+  showLineNumbers = false,
 }: MarkdownPreviewProps) {
   if (!content || content.trim() === '') {
     return null
@@ -34,6 +37,32 @@ export function MarkdownPreview({
         remarkPlugins={[remarkGfm, remarkWikiLink]}
         rehypePlugins={[rehypeSanitize]}
         components={{
+          // Custom renderer for code blocks
+          code: ({ className, children, ...props }: any) => {
+            const match = /language-(\w+)/.exec(className || '')
+            const language = match ? match[1] : undefined
+            const code = String(children).replace(/\n$/, '')
+            
+            // Check if it's inline code by checking for newlines or code fence markers
+            const isInline = !className || !match
+            
+            // Inline code - use default rendering
+            if (isInline) {
+              return <code className={className} {...props}>{children}</code>
+            }
+            
+            // Block code - use CodeBlock component with syntax highlighting
+            return (
+              <CodeBlock
+                code={code}
+                {...(language && { language })}
+                showLineNumbers={showLineNumbers}
+                showLanguage
+                showCopyButton
+              />
+            )
+          },
+
           // Custom renderer for images
           img: ({ src, alt }) => {
             if (!src) return null

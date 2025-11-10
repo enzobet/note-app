@@ -46,9 +46,12 @@ describe('MarkdownPreview Component', () => {
     }
 
     const markdown = '```javascript\nconst x = 42;\n```'
-    render(<MarkdownPreview content={markdown} />)
+    const { container } = render(<MarkdownPreview content={markdown} />)
 
-    expect(screen.getByText(/const x = 42/)).toBeInTheDocument()
+    // Verify code block is rendered with CodeBlock component
+    const codeBlock = container.querySelector('.code-block')
+    expect(codeBlock).toBeInTheDocument()
+    expect(codeBlock?.textContent).toContain('const')
   })
 
   it('should render inline code', () => {
